@@ -1955,3 +1955,21 @@ a.flux-opinar-btn{display:inline-flex;align-items:center;gap:5px;text-decoration
 .aviso-compra-ok{grid-column:2;justify-self:start;margin-top:8px;padding:8px 14px;background:var(--gold);border:0;border-radius:4px;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
 .aviso-compra-ok:hover{background:var(--gold-2)}
 @media(max-width:700px){.aviso-compra{top:80px;right:16px}}
+
+/* Kit piloto y garantía: tarjeta ancha y centrada en su sección */
+:is(section[data-categoria="PROTOTIPO"], section[data-categoria="SERVICIO"]) .shop-grid { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.plan-card.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) {
+  display: grid; grid-template-columns: minmax(0, 1fr) 260px; column-gap: 48px; align-items: start; padding: 40px 44px;
+}
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) > * { grid-column: 1; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .plan-top { grid-column: 1 / -1; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .plan-description { min-height: 0; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .shop-tag { justify-self: start; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .plan-price { grid-column: 2; grid-row: 2 / 4; align-self: end; margin: 0; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .plan-price strong { font-size: 54px; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .shop-actions { grid-column: 2; grid-row: 4; margin-top: 0; }
+.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .shop-feedback { grid-column: 2; grid-row: 5; }
+@media (max-width: 760px) {
+  .plan-card.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) { display: block; padding: 30px; }
+  .shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .plan-price strong { font-size: inherit; }
+}

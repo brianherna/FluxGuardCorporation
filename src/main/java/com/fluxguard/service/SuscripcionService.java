@@ -17,7 +17,7 @@ public class SuscripcionService {
             "free", new Plan("Plan Free", "0", 1),
             "standard", new Plan("Plan Standard", "499", 5),
             "ultimate", new Plan("Plan Ultimate", "1,499", 12),
-            "prototipo", new Plan("Prototipo Piloto", "350", 5)
+            "prototipo", new Plan("Prototipo Piloto", "1,300", 5)
     );
 
     /**

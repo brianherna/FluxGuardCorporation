@@ -92,7 +92,7 @@ class AsistenteTests {
         assertEquals(3, solicitud.messages().size());
         assertTrue(cuerpo.indexOf("Hola, ¿en qué te ayudo?") < cuerpo.indexOf("¿Qué plan tengo?"));
         // El asistente sabe del catálogo y del plan del cliente, no de otros clientes
-        assertTrue(cuerpo.contains("Kit Piloto FluxGuard: $350 MXN"), cuerpo);
+        assertTrue(cuerpo.contains("Kit Piloto FluxGuard: $1300 MXN"), cuerpo);
         assertTrue(cuerpo.contains("Plan Standard con 5 circuitos"), cuerpo);
     }
 
