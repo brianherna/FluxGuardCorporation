@@ -2258,3 +2258,34 @@ body > section:not(.hero), main > section:not(.hero) {
 /* Barras de la gráfica del inicio en morado (la mezcla tipo pantalla solo servía en fondo oscuro) */
 .animated-graph .graph-bars { mix-blend-mode: normal !important; }
 .graph-bar { fill: #8b6cf0 !important; rx: 6px; }
+
+/* Tienda: logo arriba y todo centrado, como el escaparate de una tienda en línea */
+.shop-page .plans-hero, .shop-page .plans-hero > div { text-align: center; margin-left: auto; margin-right: auto; }
+.shop-page .plans-hero > div { max-width: 780px; display: flex; flex-direction: column; align-items: center; }
+.shop-page .plans-hero p { margin-left: auto; margin-right: auto; }
+.shop-page .plans-brand { width: 230px; margin-bottom: 26px; }
+.shop-page .shop-search { text-align: center; }
+.shop-page .shop-search-wrap { margin-left: auto !important; margin-right: auto !important; }
+.shop-page .shop-filters, .shop-page .shop-search-meta, .shop-page .shop-search > div:last-child { justify-content: center !important; }
+.shop-page .plans-heading { flex-direction: column; align-items: center !important; text-align: center; gap: 14px; }
+.shop-page .plans-heading > p { margin: 0 auto !important; }
+.shop-page .plans-heading .section-eyebrow { justify-content: center; }
+.shop-page .plan-card.shop-card, .shop-page .plans-grid { margin-left: auto !important; margin-right: auto !important; }
+
+/* Paneles de Bootstrap (carrito lateral y ventanas): fondo blanco con letra oscura */
+html { background: var(--fondo) !important; }
+.offcanvas {
+  --bs-offcanvas-bg: #ffffff !important;
+  --bs-offcanvas-color: var(--texto) !important;
+}
+.modal {
+  --bs-modal-bg: #ffffff !important;
+  --bs-modal-color: var(--texto) !important;
+  --bs-modal-border-color: rgba(28,21,48,.1) !important;
+  --bs-modal-header-border-color: rgba(28,21,48,.08) !important;
+  --bs-modal-footer-border-color: rgba(28,21,48,.08) !important;
+}
+
+/* Etiquetas del mapa: que se lean sobre su fondo */
+.route-map-badge { color: var(--gold) !important; }
+.osm-credit-custom { color: #ffffff !important; }
