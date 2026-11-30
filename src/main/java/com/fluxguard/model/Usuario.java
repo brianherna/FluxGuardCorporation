@@ -28,6 +28,10 @@ public class Usuario {
     private LocalDateTime tokenEnviadoEn;
     // Correo nuevo que el usuario pidió desde su perfil; reemplaza a "correo" cuando abre el enlace que se le envió
     private String correoPendiente;
+    // Enlace de "Olvidé mi contraseña": solo se guarda el hash; va aparte del de verificación para que no se pisen
+    private String tokenRestablecerHash;
+    private LocalDateTime restablecerExpira;
+    private LocalDateTime restablecerEnviadoEn;
 
     private Suscripcion suscripcion;
 
@@ -162,5 +166,29 @@ public class Usuario {
 
     public void setCorreoPendiente(String correoPendiente) {
         this.correoPendiente = correoPendiente;
+    }
+
+    public String getTokenRestablecerHash() {
+        return tokenRestablecerHash;
+    }
+
+    public void setTokenRestablecerHash(String tokenRestablecerHash) {
+        this.tokenRestablecerHash = tokenRestablecerHash;
+    }
+
+    public LocalDateTime getRestablecerExpira() {
+        return restablecerExpira;
+    }
+
+    public void setRestablecerExpira(LocalDateTime restablecerExpira) {
+        this.restablecerExpira = restablecerExpira;
+    }
+
+    public LocalDateTime getRestablecerEnviadoEn() {
+        return restablecerEnviadoEn;
+    }
+
+    public void setRestablecerEnviadoEn(LocalDateTime restablecerEnviadoEn) {
+        this.restablecerEnviadoEn = restablecerEnviadoEn;
     }
 }

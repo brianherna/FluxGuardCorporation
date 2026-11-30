@@ -3,13 +3,15 @@ package com.fluxguard.service;
 import org.springframework.web.util.HtmlUtils;
 
 /**
- * Contenido de los correos de verificación: al crear la cuenta y al cambiar el correo desde el perfil.
+ * Contenido de los correos con enlace: al crear la cuenta, al cambiar el correo desde el perfil y al pedir
+ * una contraseña nueva con "Olvidé mi contraseña".
  * Lo comparten todos los proveedores de envío (Brevo, Resend).
  */
 public final class PlantillaVerificacion {
 
     public static final String ASUNTO = "Verifica tu correo en FluxGuard";
     public static final String ASUNTO_CAMBIO = "Confirma tu nuevo correo en FluxGuard";
+    public static final String ASUNTO_RESTABLECER = "Cambia tu contraseña de FluxGuard";
 
     private PlantillaVerificacion() {}
 
@@ -23,6 +25,19 @@ public final class PlantillaVerificacion {
         return "Hola " + nombre + ",\n\nPediste usar este correo en tu cuenta de FluxGuard. Ábrelo para confirmarlo:\n"
                 + enlace + "\n\nEl enlace vence en " + horasVigencia + " horas. Hasta entonces tu correo anterior sigue activo."
                 + "\n\nSi no fuiste tú, ignora este correo.";
+    }
+
+    public static String textoRestablecer(String nombre, String enlace, int minutosVigencia) {
+        return "Hola " + nombre + ",\n\nPediste cambiar la contraseña de tu cuenta de FluxGuard. Abre este enlace para elegir una nueva:\n"
+                + enlace + "\n\nEl enlace vence en " + minutosVigencia + " minutos y solo sirve una vez."
+                + "\n\nSi no fuiste tú, ignora este correo: tu contraseña no cambiará.";
+    }
+
+    public static String htmlRestablecer(String nombre, String enlace, int minutosVigencia) {
+        return html("Cambia tu contraseña",
+                "Hola " + HtmlUtils.htmlEscape(nombre) + ", pediste cambiar la contraseña de tu cuenta de FluxGuard. Da clic en el botón para elegir una nueva:",
+                "CAMBIAR MI CONTRASEÑA", enlace,
+                "El enlace vence en " + minutosVigencia + " minutos y solo sirve una vez. Si no fuiste tú, ignora este correo: tu contraseña no cambiará.");
     }
 
     public static String html(String nombre, String enlace, int horasVigencia) {
