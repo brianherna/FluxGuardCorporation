@@ -246,9 +246,9 @@ function initNavbarAuth() {
 }
 
 const heroPromos = [
-  { eyebrow: "FLUXGUARD / MONITOREO INTELIGENTE", title: "DATOS QUE SE<br><span class='accent-line'>CONVIERTEN EN</span><br>DECISIONES.", desc: "Visualiza el comportamiento de tu infraestructura y detecta lo importante antes de que se convierta en un problema." },
-  { eyebrow: "FLUXGUARD / INFORMACIÓN EN TIEMPO REAL", title: "TODO EL SISTEMA.<br><span class='accent-line'>EN UNA SOLA</span><br>VISTA.", desc: "Centraliza indicadores, actividad y alertas en una plataforma pensada para consultar información de forma rápida." },
-  { eyebrow: "FLUXGUARD / CONTROL Y ANÁLISIS", title: "ENTIENDE LO QUE<br><span class='accent-line'>ESTÁ PASANDO.</span><br>ACTÚA A TIEMPO.", desc: "Convierte los datos recopilados por IoT en información clara para supervisar y mejorar tu infraestructura." }
+  { eyebrow: "FLUXGUARD / MONITOREO INTELIGENTE", title: "Datos que se<br><span class='accent-line'>convierten en</span><br>decisiones.", desc: "Visualiza el comportamiento de tu infraestructura y detecta lo importante antes de que se convierta en un problema." },
+  { eyebrow: "FLUXGUARD / INFORMACIÓN EN TIEMPO REAL", title: "Todo el sistema.<br><span class='accent-line'>En una sola</span><br>vista.", desc: "Centraliza indicadores, actividad y alertas en una plataforma pensada para consultar información de forma rápida." },
+  { eyebrow: "FLUXGUARD / CONTROL Y ANÁLISIS", title: "Entiende lo que<br><span class='accent-line'>está pasando.</span><br>Actúa a tiempo.", desc: "Convierte los datos recopilados por IoT en información clara para supervisar y mejorar tu infraestructura." }
 ];
 
 function initHeroPromos() {
