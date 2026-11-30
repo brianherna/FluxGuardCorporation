@@ -2012,3 +2012,8 @@ a.flux-opinar-btn{display:inline-flex;align-items:center;gap:5px;text-decoration
 .shop-page .plans-heading > p { margin: 0 auto !important; }
 .shop-page .plans-heading .section-eyebrow { justify-content: center; }
 .shop-page .plan-card.shop-card, .shop-page .plans-grid { margin-left: auto !important; margin-right: auto !important; }
+
+/* Planes: títulos y tarjetas centrados */
+.plans-page .plans-heading { flex-direction: column; align-items: center !important; text-align: center; gap: 14px; }
+.plans-page .plans-heading > p { margin: 0 auto !important; }
+.plans-page .plans-grid { margin-left: auto !important; margin-right: auto !important; justify-content: center; }
