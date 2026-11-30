@@ -1973,3 +1973,17 @@ a.flux-opinar-btn{display:inline-flex;align-items:center;gap:5px;text-decoration
   .plan-card.shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) { display: block; padding: 30px; }
   .shop-card:is([data-producto="kit-piloto"], [data-producto="garantia-12m"]) .plan-price strong { font-size: inherit; }
 }
+
+/* Tienda: resultados mientras escribes en el buscador */
+.shop-search-wrap{position:relative;max-width:640px}
+.shop-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:360px;overflow-y:auto;margin:0;padding:6px;list-style:none;background:#140e22;border:1px solid rgba(185,167,255,.45);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.shop-suggest [role=option]{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;cursor:pointer;transition:background .15s ease}
+.shop-suggest [role=option]:hover,.shop-suggest [role=option][aria-selected=true]{background:rgba(185,167,255,.14)}
+.shop-suggest-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(185,167,255,.3);color:var(--gold);font-size:16px}
+.shop-suggest-text{min-width:0}
+.shop-suggest-text strong{display:block;color:#fff;font-size:14px}
+.shop-suggest-text small{display:block;overflow:hidden;color:#a39db0;font-size:11px;white-space:nowrap;text-overflow:ellipsis}
+.shop-suggest-price{color:var(--gold);font-family:"Barlow Condensed";font-size:20px;font-weight:800}
+.shop-suggest-empty{padding:14px 10px;color:#a39db0;font-size:13px}
+.plan-card.shop-card.is-destacada{animation:shopDestacada 1.8s ease}
+@keyframes shopDestacada{0%,60%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(185,167,255,.45),0 0 40px rgba(185,167,255,.35)}}
