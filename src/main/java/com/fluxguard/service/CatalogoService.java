@@ -16,7 +16,7 @@ public class CatalogoService {
     private static final List<Producto> PRODUCTOS = List.of(
             new Producto(KIT_PILOTO, "Kit Piloto FluxGuard",
                     "Microcontrolador con sensor de corriente no invasivo, conexión WiFi/MQTT y dashboard activado.",
-                    Categoria.PROTOTIPO, 350, "PAGO ÚNICO", "bi-cpu", false, 10,
+                    Categoria.PROTOTIPO, 1300, "PAGO ÚNICO", "bi-cpu", false, 10,
                     24, "Garantía de 1 año incluida"),
             new Producto("carcasa-personalizada", "Carcasa personalizada",
                     "Carcasa impresa en 3D con el color y el logo de tu empresa.",

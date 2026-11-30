@@ -70,7 +70,7 @@ class CarritoServiceTests {
         service.agregar(comprador, "kit-piloto", 2);
         CarritoDto carrito = service.agregar(comprador, "pantalla-oled", 2);
         assertEquals(2, cantidad(carrito, "pantalla-oled"));
-        assertEquals(350 * 2 + 150 * 2, carrito.total());
+        assertEquals(1300 * 2 + 150 * 2, carrito.total());
 
         // Más accesorios que kits no se permite
         assertThrows(CarritoException.class, () -> service.agregar(comprador, "pantalla-oled", 1));
@@ -112,7 +112,7 @@ class CarritoServiceTests {
         Pedido pedido = service.crearPedido(comprador);
 
         assertEquals(Pedido.PENDIENTE, pedido.getEstado());
-        assertEquals(350 + 180 + 499, pedido.getTotal());
+        assertEquals(1300 + 180 + 499, pedido.getTotal());
         assertEquals(3, pedido.getLineas().size());
         // El carrito se vacía hasta que PayPal confirma el pago
         assertEquals(3, service.ver(comprador).lineas().size());
@@ -155,7 +155,7 @@ class CarritoServiceTests {
         service.agregar(invitado, "kit-piloto", 1);
         service.agregar(invitado, "pantalla-oled", 1);
         Pedido pedido = service.crearPedido(invitado);
-        assertEquals(350 + 150, pedido.getTotal());
+        assertEquals(1300 + 150, pedido.getTotal());
         assertTrue(pedido.getUsuarioId().startsWith("invitado:"));
         assertNull(pedido.getCorreoCliente());
     }
@@ -169,7 +169,7 @@ class CarritoServiceTests {
 
         CarritoDto carrito = service.fusionar(invitado, comprador);
 
-        assertEquals(350 + 150 + 499, carrito.total());
+        assertEquals(1300 + 150 + 499, carrito.total());
         assertTrue(service.ver(invitado).lineas().isEmpty());
     }
 

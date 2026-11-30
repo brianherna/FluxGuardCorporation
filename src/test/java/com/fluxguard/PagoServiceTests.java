@@ -91,7 +91,7 @@ class PagoServiceTests {
     @Test
     void cobroCompletadoMarcaPagadoActivaPlanYVaciaCarrito() {
         Pedido pedido = iniciarConKitYPlan();
-        when(payPal.capturar("ORDEN123")).thenReturn(new Captura("CAP1", "COMPLETED", new BigDecimal("849.00"), "MXN"));
+        when(payPal.capturar("ORDEN123")).thenReturn(new Captura("CAP1", "COMPLETED", new BigDecimal("1799.00"), "MXN"));
 
         pagoService.confirmar(pedido, "ORDEN123");
 
@@ -111,7 +111,7 @@ class PagoServiceTests {
     @Test
     void siElCorreoDelTicketFallaElPagoSigueConfirmado() {
         Pedido pedido = iniciarConKitYPlan();
-        when(payPal.capturar("ORDEN123")).thenReturn(new Captura("CAP1", "COMPLETED", new BigDecimal("849.00"), "MXN"));
+        when(payPal.capturar("ORDEN123")).thenReturn(new Captura("CAP1", "COMPLETED", new BigDecimal("1799.00"), "MXN"));
         doThrow(new org.springframework.web.client.RestClientException("sin conexión")).when(correoService).enviarTicket(any());
 
         pagoService.confirmar(pedido, "ORDEN123");
@@ -197,7 +197,7 @@ class PagoServiceTests {
     void pagoConTarjetaStripeMarcaPagadoYActivaPlan() {
         Pedido pedido = iniciarConStripe();
         when(stripe.obtenerSesion("cs_test_123")).thenReturn(new StripeService.SesionPago(
-                "cs_test_123", pedido.getId(), true, "complete", 84900, "mxn", "pi_1", "Ana Lopez", "ana@fluxguard.io"));
+                "cs_test_123", pedido.getId(), true, "complete", 179900, "mxn", "pi_1", "Ana Lopez", "ana@fluxguard.io"));
 
         pagoService.confirmar(pedido, "cs_test_123");
 
@@ -215,7 +215,7 @@ class PagoServiceTests {
     void stripeSinPagarOConMontoDistintoNoSeMarcaPagado() {
         Pedido pedido = iniciarConStripe();
         when(stripe.obtenerSesion("cs_test_123")).thenReturn(new StripeService.SesionPago(
-                "cs_test_123", pedido.getId(), false, "open", 84900, "mxn", null, null, null));
+                "cs_test_123", pedido.getId(), false, "open", 179900, "mxn", null, null, null));
         pagoService.confirmar(pedido, "cs_test_123");
         assertEquals(Pedido.PENDIENTE, pedido.getEstado());
 
@@ -230,7 +230,7 @@ class PagoServiceTests {
     void sesionDeStripeDeOtroPedidoSeIgnora() {
         Pedido pedido = iniciarConStripe();
         when(stripe.obtenerSesion("cs_test_123")).thenReturn(new StripeService.SesionPago(
-                "cs_test_123", "otro-pedido", true, "complete", 84900, "mxn", "pi_1", null, null));
+                "cs_test_123", "otro-pedido", true, "complete", 179900, "mxn", "pi_1", null, null));
 
         pagoService.confirmar(pedido, "cs_test_123");
 
