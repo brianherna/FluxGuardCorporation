@@ -1,0 +1,147 @@
+/* Dashboard del plan Free: aviso para hacerse Premium y funciones bloqueadas con candado.
+   Usa colores que se ven bien en el tema claro y en el oscuro. */
+
+.premium-aviso {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: 24px 28px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #6b46e5 0%, #8b5cf6 55%, #c084fc 100%);
+  color: #fff;
+  box-shadow: 0 14px 36px rgba(107, 70, 229, .28);
+}
+.premium-aviso::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+.premium-aviso-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.premium-aviso h2 {
+  margin: 10px 0 6px;
+  color: #fff !important;
+  font-size: clamp(22px, 2.6vw, 30px) !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  text-transform: none !important;
+}
+.premium-aviso p { margin: 0; max-width: 620px; color: rgba(255, 255, 255, .92) !important; font-size: 15px; line-height: 1.55; }
+.premium-aviso ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.premium-aviso li { display: inline-flex; align-items: center; gap: 6px; }
+.premium-boton {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #4b2bbf !important;
+  font-weight: 900;
+  font-size: 15px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(28, 21, 48, .22);
+  transition: transform .2s ease;
+}
+.premium-boton:hover { transform: translateY(-2px); }
+
+/* Funciones bloqueadas: se ven difuminadas y encima va el candado */
+.bloqueado-premium { position: relative; }
+.bloqueado-premium > :not(.candado-premium) { filter: blur(3px); opacity: .55; pointer-events: none; user-select: none; }
+.candado-premium {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: inherit;
+  background: rgba(107, 70, 229, .08);
+  cursor: pointer;
+  text-align: center;
+}
+.candado-premium strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #6b46e5;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(107, 70, 229, .35);
+}
+.candado-premium small { color: inherit; font-size: 12px; font-weight: 700; opacity: .85; }
+.candado-premium:hover strong { background: #5a36d1; }
+.candado-premium:focus-visible { outline: 3px solid #b9a7ff; outline-offset: -3px; }
+
+/* Botones de reportes con candado */
+.btn-action-dash.con-candado { position: relative; }
+.btn-action-dash.con-candado::after {
+  content: "\F47B"; /* bi-lock-fill */
+  font-family: "bootstrap-icons";
+  margin-left: 6px;
+  font-size: 12px;
+  color: #6b46e5;
+}
+html[data-tema="oscuro"] .btn-action-dash.con-candado::after { color: #b9a7ff; }
+
+/* Ventana "Función Premium" */
+.premium-ventana .modal-content { border-radius: 24px !important; overflow: hidden; }
+.premium-ventana .modal-header {
+  border: 0;
+  background: linear-gradient(120deg, #6b46e5, #a855f7);
+  color: #fff;
+}
+.premium-ventana .modal-title { color: #fff !important; font-weight: 900; text-transform: none !important; }
+.premium-ventana .btn-close { filter: invert(1) grayscale(1) brightness(2); }
+.premium-ventana ul { padding-left: 0; list-style: none; margin: 12px 0 0; }
+.premium-ventana li { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.premium-ventana li i { color: #6b46e5; }
+
+@media (max-width: 600px) {
+  .premium-aviso { padding: 20px; }
+  .premium-boton { width: 100%; justify-content: center; }
+}
+
+/* En la ventana el botón va morado (el blanco es para el aviso morado) */
+.premium-ventana .premium-boton { background: #6b46e5; color: #fff !important; box-shadow: 0 6px 18px rgba(107, 70, 229, .3); }
+.premium-ventana .premium-boton:hover { background: #5a36d1; }
