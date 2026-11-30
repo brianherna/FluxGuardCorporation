@@ -176,7 +176,7 @@
             </span>
           </div>
           <h1 class="text-body mb-1" style="font-size: clamp(28px, 4vw, 42px); font-weight: 900;">
-            PANEL DE MONITOREO IOT — <span id="dash-owner-name">CLIENTE</span>
+            Panel de monitoreo IoT — <span id="dash-owner-name">Cliente</span>
           </h1>
           <p class="text-body mb-0" style="font-size:14px; color:#1c1530 !important;">
             Supervisión continua de infraestructura eléctrica. Lecturas sincronizadas en tiempo real.
@@ -493,7 +493,7 @@
 
       // Nombre y correo en DOM
       const nombreCompleto = `${user.nombre || "Usuario"} ${user.apellido || ""}`.trim();
-      document.getElementById("dash-owner-name").textContent = nombreCompleto.toUpperCase();
+      document.getElementById("dash-owner-name").textContent = nombreCompleto;
       document.getElementById("user-greeting-btn").textContent = user.nombre || "Usuario";
       document.getElementById("user-email-header").textContent = user.correo;
 
