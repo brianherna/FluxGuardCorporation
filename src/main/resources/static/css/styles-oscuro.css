@@ -2017,3 +2017,6 @@ a.flux-opinar-btn{display:inline-flex;align-items:center;gap:5px;text-decoration
 .plans-page .plans-heading { flex-direction: column; align-items: center !important; text-align: center; gap: 14px; }
 .plans-page .plans-heading > p { margin: 0 auto !important; }
 .plans-page .plans-grid { margin-left: auto !important; margin-right: auto !important; justify-content: center; }
+
+/* Insignia ACTIVO del botón de usuario: solo borde verde */
+.insignia-activo { background: transparent !important; color: #58e0a0 !important; border: 1.5px solid #58e0a0 !important; border-radius: 999px !important; }
