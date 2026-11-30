@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/styles.css" data-tema="claro">
   <link rel="stylesheet" href="css/styles-oscuro.css" data-tema="oscuro" media="not all">
   <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/plan-free.css">
   <style data-tema="claro">
     .dashboard-page {
       min-height: 100vh;
@@ -590,6 +591,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/plan-free.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       // 1. Proteger acceso: la sesión se valida en el servidor, no solo en localStorage
@@ -599,19 +601,15 @@
         return;
       }
 
-      // Si el usuario no tiene suscripción activa, enviarlo a elegir plan
-      if (!user.suscripcion) {
-        window.location.href = "planes.html";
-        return;
-      }
+      // Sin suscripción pagada el cliente usa el plan Free: ve su circuito principal y lo demás con candado
+      const sub = user.suscripcion || { plan: "Plan Free", tipo: "free", estado: "Activa", circuitos: 1, proximoCobro: null, transaccionId: "" };
+      const esFree = sub.tipo === "free";
 
       // Nombre y correo en DOM
       const nombreCompleto = `${user.nombre || "Usuario"} ${user.apellido || ""}`.trim();
       document.getElementById("dash-owner-name").textContent = nombreCompleto;
       document.getElementById("user-greeting-btn").textContent = user.nombre || "Usuario";
       document.getElementById("user-email-header").textContent = user.correo;
-
-      const sub = user.suscripcion;
 
       document.getElementById("dash-plan-chip").textContent = `${sub.plan.toUpperCase()} · ESTADO: ${sub.estado.toUpperCase()}`;
       document.getElementById("dropdown-plan-badge").innerHTML = `<i class="bi bi-stars me-1"></i> ${sub.plan}`;
@@ -621,6 +619,7 @@
       const fecha = valor => valor ? new Date(`${valor}T00:00:00`).toLocaleDateString("es-MX") : "Próximo mes";
       document.getElementById("dash-period-info").innerHTML = `<i class="bi bi-calendar-check-fill text-info me-1"></i> Renovación: ${escapeHtml(fecha(sub.proximoCobro))}`;
       document.getElementById("dash-trans-id").innerHTML = `<i class="bi bi-receipt text-success me-1"></i> ${escapeHtml(sub.transaccionId || "")}`;
+      if (esFree) activarPlanFree(sub);
 
       // Logout
       document.getElementById("btn-dash-logout")?.addEventListener("click", () => {
@@ -648,6 +647,7 @@
 
       // Descargar CSV
       document.getElementById("btn-export-csv")?.addEventListener("click", () => {
+        if (esFree) return pedirPremium("Exportar tus datos en CSV");
         const csvContent = "data:text/csv;charset=utf-8," 
           + "Fecha_Hora,Circuito,Voltaje_RMS_V,Corriente_A,Potencia_kW,Frecuencia_Hz,Estado\n"
           + `${new Date().toISOString()},Subestacion_Principal,127.4,3.20,0.41,60.0,NORMAL\n`
@@ -667,6 +667,7 @@
 
       // Descargar PDF (Alerta / Simulación)
       document.getElementById("btn-download-pdf")?.addEventListener("click", () => {
+        if (esFree) return pedirPremium("Descargar tu reporte en PDF");
         alert("Generando Reporte Mensual Certificado en PDF...\n\nPlan: " + sub.plan + "\nTitular: " + nombreCompleto + "\nFolio: " + (sub.transaccionId || "FLX-849201") + "\n\nEl documento PDF con sello digital de FluxGuard se ha generado con éxito.");
       });
     });
