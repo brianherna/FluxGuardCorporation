@@ -2289,3 +2289,14 @@ html { background: var(--fondo) !important; }
 /* Etiquetas del mapa: que se lean sobre su fondo */
 .route-map-badge { color: var(--gold) !important; }
 .osm-credit-custom { color: #ffffff !important; }
+
+/* Los bloques de color van centrados en la pantalla (planes y tienda tienen un ancho fijo) */
+body > section:not(.hero), main > section:not(.hero) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: calc(100% - 2 * clamp(10px, 1.6vw, 22px));
+}
+/* Planes: títulos y tarjetas centrados, igual que en la tienda */
+.plans-page .plans-heading { flex-direction: column; align-items: center !important; text-align: center; gap: 14px; }
+.plans-page .plans-heading > p { margin: 0 auto !important; }
+.plans-page .plans-grid { margin-left: auto !important; margin-right: auto !important; justify-content: center; }
