@@ -76,16 +76,20 @@
   <!-- BÚSQUEDA -->
   <div class="plans-section shop-search">
     <label for="shop-search-input" class="shop-search-label">BUSCAR PRODUCTOS</label>
-    <div class="shop-search-box">
-      <i class="bi bi-search" aria-hidden="true"></i>
-      <input type="search" id="shop-search-input" placeholder="Busca por nombre o descripción (ej. batería, pantalla, garantía)" autocomplete="off" aria-describedby="shop-search-count" disabled>
+    <div class="shop-search-wrap">
+      <div class="shop-search-box">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" id="shop-search-input" placeholder="Busca por nombre o descripción (ej. batería, pantalla, garantía)" autocomplete="off"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shop-suggest" aria-describedby="shop-search-count" disabled>
+      </div>
+      <!-- Resultados mientras escribes: al elegir uno baja a su tarjeta -->
+      <ul class="shop-suggest" id="shop-suggest" role="listbox" aria-label="Productos que coinciden" hidden></ul>
     </div>
     <div class="shop-filters" role="group" aria-label="Filtrar por categoría">
       <button type="button" class="shop-filter is-active" data-filtro="TODOS" aria-pressed="true"><i class="bi bi-grid-fill"></i> TODOS</button>
       <button type="button" class="shop-filter" data-filtro="PROTOTIPO" aria-pressed="false"><i class="bi bi-cpu"></i> HARDWARE</button>
       <button type="button" class="shop-filter" data-filtro="PERSONALIZACION" aria-pressed="false"><i class="bi bi-sliders"></i> ACCESORIOS</button>
       <button type="button" class="shop-filter" data-filtro="SERVICIO" aria-pressed="false"><i class="bi bi-shield-check"></i> GARANTÍAS</button>
-      <button type="button" class="shop-filter" data-filtro="PLAN" aria-pressed="false"><i class="bi bi-cloud-check"></i> PLANES</button>
     </div>
     <div class="shop-results">
       <p id="shop-search-count" class="shop-search-count" aria-live="polite"></p>
@@ -131,21 +135,6 @@
     <div class="shop-grid"></div>
   </section>
 
-  <!-- 04 / PLANES -->
-  <section class="plans-section" data-categoria="PLAN">
-    <div class="plans-heading">
-      <div>
-        <span class="section-eyebrow"><span></span> 04 / PLANES</span>
-        <h2>Monitoreo<br><em>continuo.</em></h2>
-      </div>
-      <p>El plan se activa en tu cuenta: necesitas iniciar sesión para agregarlo al carrito. Solo puedes tener un plan a la vez.</p>
-    </div>
-    <div class="shop-grid"></div>
-    <p class="plans-note">
-      Precios en pesos mexicanos. ¿Necesitas el plan Ultimate para varias sedes? Consulta todos los detalles en <a href="planes.html">Planes</a>.
-    </p>
-  </section>
-
   <!-- OPINIONES: sin sesión solo reseñas positivas; con sesión todas, buenas y malas -->
   <div class="plans-section shop-reviews" id="tienda-resenas" hidden></div>
 
@@ -172,7 +161,8 @@
         const response = await fetch(`${API_BASE}/api/catalogo`);
         const data = await response.json();
         if (!response.ok || !data.success) throw new Error(data.message);
-        productos = data.productos;
+        // Los planes se contratan en planes.html, no en la tienda
+        productos = data.productos.filter(p => p.categoria !== "PLAN");
       } catch (_) {
         status.classList.remove("d-none");
         showAlert(status, "danger", "No se pudo cargar el catálogo. Intenta de nuevo en unos momentos.");
@@ -192,15 +182,66 @@
     // Quita acentos y mayúsculas para que "bateria" encuentre "Batería"
     const normalizar = texto => String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-    // Búsqueda por texto y filtro por categoría: un producto se muestra si cumple ambos
+    // Búsqueda por texto y filtro por categoría: un producto se muestra si cumple ambos.
+    // Mientras escribes aparece una lista de resultados bajo el buscador; al elegir uno baja a su tarjeta.
     function initBusqueda(productos) {
       const input = document.getElementById("shop-search-input");
+      const lista = document.getElementById("shop-suggest");
       const contador = document.getElementById("shop-search-count");
       const filtros = [...document.querySelectorAll(".shop-filter[data-filtro]")];
       const textos = new Map(productos.map(p => [p.id, normalizar(`${p.nombre} ${p.descripcion}`)]));
       const secciones = [...document.querySelectorAll("section[data-categoria]")];
       const total = document.querySelectorAll(".shop-card[data-producto]").length;
+      const ETIQUETAS = { PROTOTIPO: "Hardware", PERSONALIZACION: "Accesorio", SERVICIO: "Garantía" };
       let categoria = "TODOS";
+      let coincidencias = [];
+      let activo = -1;
+
+      const cerrarLista = () => {
+        lista.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        input.removeAttribute("aria-activedescendant");
+        activo = -1;
+      };
+
+      const marcarActivo = indice => {
+        const opciones = [...lista.querySelectorAll("[role=option]")];
+        activo = opciones.length ? (indice + opciones.length) % opciones.length : -1;
+        opciones.forEach((op, i) => op.setAttribute("aria-selected", String(i === activo)));
+        if (activo >= 0) {
+          input.setAttribute("aria-activedescendant", opciones[activo].id);
+          opciones[activo].scrollIntoView({ block: "nearest" });
+        }
+      };
+
+      const irAProducto = id => {
+        const card = document.querySelector(`.shop-card[data-producto="${CSS.escape(id)}"]`);
+        cerrarLista();
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.remove("is-destacada");
+        void card.offsetWidth; // reinicia la animación si se elige dos veces seguidas
+        card.classList.add("is-destacada");
+        setTimeout(() => card.classList.remove("is-destacada"), 1800);
+      };
+
+      const mostrarLista = palabras => {
+        if (!palabras.length || document.activeElement !== input) return cerrarLista();
+        lista.innerHTML = coincidencias.length
+          ? coincidencias.map((p, i) => `
+              <li role="option" id="shop-suggest-${i}" data-id="${escapeHtml(p.id)}" aria-selected="false">
+                <span class="shop-suggest-icon"><i class="bi ${escapeHtml(p.icono)}"></i></span>
+                <span class="shop-suggest-text">
+                  <strong>${escapeHtml(p.nombre)}</strong>
+                  <small>${ETIQUETAS[p.categoria] || ""} · ${escapeHtml(p.descripcion)}</small>
+                </span>
+                <span class="shop-suggest-price">${dinero(p.precio)}</span>
+              </li>`).join("")
+          : `<li class="shop-suggest-empty">No encontramos productos para "${escapeHtml(input.value.trim())}".</li>`;
+        lista.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+        activo = -1;
+      };
 
       const filtrar = () => {
         const palabras = normalizar(input.value).split(/\s+/).filter(Boolean);
@@ -217,8 +258,11 @@
           section.hidden = enSeccion === 0;
           visibles += enSeccion;
         });
+        coincidencias = productos.filter(p => (categoria === "TODOS" || p.categoria === categoria)
+          && palabras.every(palabra => (textos.get(p.id) || "").includes(palabra)));
         contador.innerHTML = `Mostrando <b>${visibles}</b> de <b>${total}</b> productos`
           + (visibles === 0 && palabras.length ? ` · No encontramos coincidencias para "${escapeHtml(input.value.trim())}".` : "");
+        mostrarLista(palabras);
       };
 
       filtros.forEach(boton => boton.addEventListener("click", () => {
@@ -231,8 +275,28 @@
         filtrar();
       }));
 
-      input.disabled = false;
       input.addEventListener("input", filtrar);
+      input.addEventListener("focus", filtrar);
+      input.addEventListener("keydown", e => {
+        if (lista.hidden) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); marcarActivo(activo + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); marcarActivo(activo - 1); }
+        else if (e.key === "Escape") { cerrarLista(); }
+        else if (e.key === "Enter") {
+          e.preventDefault();
+          const elegido = coincidencias[activo >= 0 ? activo : 0];
+          if (elegido) irAProducto(elegido.id);
+        }
+      });
+      // mousedown en lugar de click: así la lista no se cierra antes de elegir (blur del input)
+      lista.addEventListener("mousedown", e => {
+        const opcion = e.target.closest("[role=option]");
+        e.preventDefault();
+        if (opcion) irAProducto(opcion.dataset.id);
+      });
+      input.addEventListener("blur", cerrarLista);
+
+      input.disabled = false;
       filtrar();
     }
 
