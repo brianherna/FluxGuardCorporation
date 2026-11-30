@@ -220,7 +220,7 @@ function initNavbarAuth() {
     const usuario = JSON.parse(raw);
     const nombre = escapeHtml(usuario.nombre || "Usuario");
     const correo = escapeHtml(usuario.correo || "");
-    const subBadge = usuario.suscripcion ? `<span class="badge bg-success bg-opacity-25 text-success ms-2 font-monospace" style="font-size:9px;">ACTIVO</span>` : "";
+    const subBadge = usuario.suscripcion ? `<span class="badge insignia-activo ms-2 font-monospace" style="font-size:9px;">ACTIVO</span>` : "";
     container.innerHTML = `
       <div class="dropdown">
         <button class="btn-flux-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
