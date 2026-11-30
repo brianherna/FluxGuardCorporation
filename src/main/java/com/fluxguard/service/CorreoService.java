@@ -45,6 +45,13 @@ public class CorreoService {
                 PlantillaVerificacion.textoCambio(nombre, enlace, horasVigencia), null));
     }
 
+    /** Envía el enlace para elegir una contraseña nueva. Lanza RestClientException si el proveedor lo rechaza. */
+    public void enviarRestablecerContrasena(String correo, String nombre, String enlace, int minutosVigencia) {
+        enviar(new Correo(correo, nombre, PlantillaVerificacion.ASUNTO_RESTABLECER,
+                PlantillaVerificacion.htmlRestablecer(nombre, enlace, minutosVigencia),
+                PlantillaVerificacion.textoRestablecer(nombre, enlace, minutosVigencia), null));
+    }
+
     /**
      * Envía el ticket de un pedido pagado al correo del cliente, con el PDF adjunto.
      * Lanza RestClientException si el proveedor lo rechaza.

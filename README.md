@@ -71,6 +71,8 @@ docker build -t fluxguard . && docker run --env-file .env -p 8080:8080 fluxguard
 | PUT | `/api/cuenta/datos` | Cambia nombre y apellido (con sesión) |
 | POST | `/api/cuenta/contrasena` | Cambia la contraseña: pide `contrasenaActual` y cierra las demás sesiones |
 | POST | `/api/cuenta/correo` | Pide cambiar el correo: envía un enlace al nuevo y el cambio se aplica al abrirlo |
+| POST | `/api/auth/olvide` | "Olvidé mi contraseña": envía un enlace a `restablecer.html` que vence en 1 hora (misma respuesta exista o no la cuenta) |
+| POST | `/api/auth/restablecer` | Guarda la contraseña nueva con el `token` del enlace y cierra todas las sesiones |
 | POST | `/api/notificaciones/dispositivos/quitar` | Deja de enviar push a ese celular (la app lo llama al cerrar sesión) |
 | GET | `/api/health` | Estado del servicio |
 
