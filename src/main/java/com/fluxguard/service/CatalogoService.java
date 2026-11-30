@@ -38,7 +38,7 @@ public class CatalogoService {
                     "Monitoreo básico de 1 circuito con historial de 7 días.",
                     Categoria.PLAN, 0, "GRATIS", "bi-lightning-charge", false, 1,
                     null, null),
-            new Producto("plan-standard", "Plan Standard",
+            new Producto("plan-standard", "Plan Premium",
                     "Hasta 5 circuitos, alertas automáticas, reportes PDF/CSV y 12 meses de historial.",
                     Categoria.PLAN, 499, "MXN / MES", "bi-graph-up-arrow", false, 1,
                     null, null)

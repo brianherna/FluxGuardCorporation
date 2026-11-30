@@ -35,6 +35,10 @@ public class UsuarioDto {
                 usuario.getFechaRegistro()
         );
         dto.setSuscripcion(usuario.getSuscripcion());
+        // Las suscripciones activadas antes del cambio de nombre se guardaron como "Plan Standard"
+        if (usuario.getSuscripcion() != null && "standard".equals(usuario.getSuscripcion().getTipo())) {
+            usuario.getSuscripcion().setPlan("Plan Premium");
+        }
         dto.setCorreoPendiente(usuario.getCorreoPendiente());
         return dto;
     }

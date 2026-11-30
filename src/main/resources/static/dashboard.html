@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +17,8 @@
   <style>
     .dashboard-page {
       min-height: 100vh;
-      background: #0b0815;
-      color: #ffffff;
+      background:#f7f5fc;
+      color:#1c1530;
       padding-top: 84px;
       padding-bottom: 80px;
     }
@@ -27,16 +27,16 @@
       margin: 0 auto;
     }
     .dash-card {
-      background: rgba(18, 12, 30, 0.96);
-      border: 1px solid rgba(185, 167, 255, 0.22);
+      background:rgba(255,255,255,0.96);
+      border:1px solid rgba(107,70,229,0.143);
       border-radius: 8px;
       padding: 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+      box-shadow:0 18px 45px rgba(28,21,48,0.11);
       position: relative;
     }
     .metric-card {
-      background: rgba(22, 14, 38, 0.95);
-      border: 1px solid rgba(185, 167, 255, 0.18);
+      background:rgba(255,255,255,0.95);
+      border:1px solid rgba(107,70,229,0.117);
       border-radius: 6px;
       padding: 20px;
       position: relative;
@@ -51,14 +51,14 @@
       font-family: "Barlow Condensed", sans-serif;
       font-size: 38px;
       font-weight: 900;
-      color: #ffffff;
+      color:#1c1530;
       line-height: 1;
       margin: 10px 0 4px;
     }
     .metric-label {
       font-size: 11px;
       font-weight: 800;
-      color: #d6c7ff;
+      color:#6b46e5;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -69,24 +69,24 @@
       flex-wrap: wrap;
       gap: 12px;
       padding: 14px 18px;
-      background: rgba(25, 17, 44, 0.6);
-      border: 1px solid rgba(185, 167, 255, 0.15);
+      background:rgba(255,255,255,0.6);
+      border:1px solid rgba(107,70,229,0.098);
       border-radius: 6px;
       margin-bottom: 10px;
       transition: background 0.2s;
     }
     .circuit-row:hover {
-      background: rgba(35, 23, 62, 0.8);
-      border-color: rgba(185, 167, 255, 0.35);
+      background:rgba(255,255,255,0.8);
+      border-color:rgba(107,70,229,0.227);
     }
     .badge-status-live {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 12px;
-      background: rgba(82, 164, 71, 0.2);
-      border: 1px solid #52a447;
-      color: #79f56a;
+      background:rgba(82, 164, 71, 0.2);
+      border:1px solid #52a447;
+      color:#4b9842;
       font-size: 11px;
       font-weight: 800;
       border-radius: 999px;
@@ -96,8 +96,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #79f56a;
-      box-shadow: 0 0 10px #79f56a;
+      background:#79f56a;
+      box-shadow:0 0 10px #79f56a;
       animation: statusBlink 1.8s infinite;
     }
     @keyframes statusBlink {
@@ -109,9 +109,9 @@
       align-items: center;
       gap: 8px;
       padding: 10px 18px;
-      background: rgba(185, 167, 255, 0.15);
+      background:rgba(107,70,229,0.105);
       border: 1px solid var(--gold);
-      color: #ffffff;
+      color:#1c1530;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.1em;
@@ -122,7 +122,7 @@
     }
     .btn-action-dash:hover {
       background: var(--gold);
-      color: #0b0815;
+      color:#ffffff;
       transform: translateY(-1px);
     }
   </style>
@@ -150,7 +150,7 @@
         </button>
         <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
           <li><h6 class="dropdown-header text-truncate" id="user-email-header" style="max-width:220px;">usuario@fluxguard.io</h6></li>
-          <li><span class="dropdown-item-text text-warning small fw-bold" id="dropdown-plan-badge"><i class="bi bi-stars me-1"></i> Plan Standard</span></li>
+          <li><span class="dropdown-item-text text-warning small fw-bold" id="dropdown-plan-badge"><i class="bi bi-stars me-1"></i> Plan Premium</span></li>
           <li><hr class="dropdown-divider"></li>
           <li><button class="dropdown-item" type="button" data-sobrepantalla="historial"><i class="bi bi-receipt me-2"></i>Mis compras</button></li>
           <li><a class="dropdown-item" href="planes.html"><i class="bi bi-grid me-2"></i>Cambiar Suscripción</a></li>
@@ -164,21 +164,21 @@
 
   <main class="dash-container">
     <!-- CABECERA PRINCIPAL CON DATOS DE LA SUSCRIPCIÓN -->
-    <div class="dash-card mb-4" style="background: linear-gradient(135deg, rgba(28, 18, 48, 0.98), rgba(13, 8, 24, 0.98)); border-color: rgba(185, 167, 255, 0.35);">
+    <div class="dash-card mb-4" style="background:linear-gradient(135deg, rgba(255,255,255,0.98), rgba(247,245,252,0.98)); border-color:rgba(107,70,229,0.227);">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
           <div class="d-flex align-items-center gap-2 mb-2">
             <span class="badge-status-live">
               <span class="status-pulse-dot"></span> <span id="dash-status-badge">SUSCRIPCIÓN ACTIVA & EN LÍNEA</span>
             </span>
-            <span class="badge bg-dark border border-secondary text-white" id="dash-plan-chip">
-              PLAN STANDARD ($499 MXN / MES)
+            <span class="badge bg-body-tertiary border border-secondary text-body" id="dash-plan-chip">
+              PLAN PREMIUM ($499 MXN / MES)
             </span>
           </div>
-          <h1 class="text-white mb-1" style="font-size: clamp(28px, 4vw, 42px); font-weight: 900;">
+          <h1 class="text-body mb-1" style="font-size: clamp(28px, 4vw, 42px); font-weight: 900;">
             PANEL DE MONITOREO IOT — <span id="dash-owner-name">CLIENTE</span>
           </h1>
-          <p class="text-white mb-0" style="font-size:14px; color:#e0d8f5 !important;">
+          <p class="text-body mb-0" style="font-size:14px; color:#1c1530 !important;">
             Supervisión continua de infraestructura eléctrica. Lecturas sincronizadas en tiempo real.
           </p>
         </div>
@@ -193,28 +193,28 @@
           <button class="btn-action-dash" id="btn-export-csv">
             <i class="bi bi-file-earmark-spreadsheet-fill text-success"></i> Exportar Datos (CSV)
           </button>
-          <a href="planes.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 text-white" style="font-size:11px; font-weight:700; padding:10px 14px;">
+          <a href="planes.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 text-body" style="font-size:11px; font-weight:700; padding:10px 14px;">
             <i class="bi bi-gear-fill"></i> Administrar Plan
           </a>
         </div>
       </div>
 
       <!-- Resumen de Contrato de la Suscripción -->
-      <div class="row g-3 mt-3 pt-3 border-top border-secondary border-opacity-25 text-white" style="font-size: 13px;">
+      <div class="row g-3 mt-3 pt-3 border-top border-secondary border-opacity-25 text-body" style="font-size: 13px;">
         <div class="col-6 col-md-3">
-          <span class="text-white-50 d-block mb-1" style="font-size: 11px; text-transform: uppercase;">Capacidad Asignada:</span>
-          <strong class="text-white fs-6" id="dash-circuits-count"><i class="bi bi-diagram-3-fill text-warning me-1"></i> 5 Circuitos Habilitados</strong>
+          <span class="text-body-secondary d-block mb-1" style="font-size: 11px; text-transform: uppercase;">Capacidad Asignada:</span>
+          <strong class="text-body fs-6" id="dash-circuits-count"><i class="bi bi-diagram-3-fill text-warning me-1"></i> 5 Circuitos Habilitados</strong>
         </div>
         <div class="col-6 col-md-3">
-          <span class="text-white-50 d-block mb-1" style="font-size: 11px; text-transform: uppercase;">Facturación:</span>
-          <strong class="text-white fs-6" id="dash-period-info"><i class="bi bi-calendar-check-fill text-info me-1"></i> Renovación: 13/10/2026</strong>
+          <span class="text-body-secondary d-block mb-1" style="font-size: 11px; text-transform: uppercase;">Facturación:</span>
+          <strong class="text-body fs-6" id="dash-period-info"><i class="bi bi-calendar-check-fill text-info me-1"></i> Renovación: 13/10/2026</strong>
         </div>
         <div class="col-6 col-md-3">
-          <span class="text-white-50 d-block mb-1" style="font-size: 11px; text-transform: uppercase;">ID Transacción / Folio:</span>
-          <strong class="text-white fs-6 font-monospace" id="dash-trans-id"><i class="bi bi-receipt text-success me-1"></i> FLX-849201</strong>
+          <span class="text-body-secondary d-block mb-1" style="font-size: 11px; text-transform: uppercase;">ID Transacción / Folio:</span>
+          <strong class="text-body fs-6 font-monospace" id="dash-trans-id"><i class="bi bi-receipt text-success me-1"></i> FLX-849201</strong>
         </div>
         <div class="col-6 col-md-3">
-          <span class="text-white-50 d-block mb-1" style="font-size: 11px; text-transform: uppercase;">Disponibilidad de Red:</span>
+          <span class="text-body-secondary d-block mb-1" style="font-size: 11px; text-transform: uppercase;">Disponibilidad de Red:</span>
           <strong class="text-success fs-6"><i class="bi bi-broadcast me-1"></i> 99.98% Operando</strong>
         </div>
       </div>
@@ -229,7 +229,7 @@
             <i class="bi bi-lightning-charge-fill text-warning"></i>
           </div>
           <div class="metric-val" id="dash-val-v">127.4 V</div>
-          <div class="d-flex justify-content-between align-items-center text-white-50" style="font-size: 11px;">
+          <div class="d-flex justify-content-between align-items-center text-body-secondary" style="font-size: 11px;">
             <span>Rango óptimo (CFE)</span>
             <span class="text-success fw-bold">120 - 130 V</span>
           </div>
@@ -243,9 +243,9 @@
             <i class="bi bi-activity text-info"></i>
           </div>
           <div class="metric-val" id="dash-val-a">8.45 A</div>
-          <div class="d-flex justify-content-between align-items-center text-white-50" style="font-size: 11px;">
+          <div class="d-flex justify-content-between align-items-center text-body-secondary" style="font-size: 11px;">
             <span>Límite seguro</span>
-            <span class="text-white fw-bold">Máx. 25.0 A</span>
+            <span class="text-body fw-bold">Máx. 25.0 A</span>
           </div>
         </div>
       </div>
@@ -257,7 +257,7 @@
             <i class="bi bi-speedometer2 text-primary" style="color:var(--gold) !important;"></i>
           </div>
           <div class="metric-val" id="dash-val-w">1.08 kW</div>
-          <div class="d-flex justify-content-between align-items-center text-white-50" style="font-size: 11px;">
+          <div class="d-flex justify-content-between align-items-center text-body-secondary" style="font-size: 11px;">
             <span>Factor de Potencia</span>
             <span class="text-success fw-bold">FP 0.98</span>
           </div>
@@ -271,7 +271,7 @@
             <i class="bi bi-soundwave text-danger"></i>
           </div>
           <div class="metric-val" id="dash-val-hz">60.0 Hz</div>
-          <div class="d-flex justify-content-between align-items-center text-white-50" style="font-size: 11px;">
+          <div class="d-flex justify-content-between align-items-center text-body-secondary" style="font-size: 11px;">
             <span>Estabilidad de Red</span>
             <span class="text-success fw-bold">Sincronizado</span>
           </div>
@@ -285,16 +285,16 @@
         <div class="dash-card h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h4 class="text-white mb-0" style="font-size: 20px; font-weight: 800; text-transform: uppercase;">
+              <h4 class="text-body mb-0" style="font-size: 20px; font-weight: 800; text-transform: uppercase;">
                 Curva de Energía y Monitoreo de Armónicos
               </h4>
-              <small class="text-white-50">Trazado continuo en tiempo real desde nodos IoT instalados.</small>
+              <small class="text-body-secondary">Trazado continuo en tiempo real desde nodos IoT instalados.</small>
             </div>
-            <span class="badge bg-secondary border border-light border-opacity-25">Muestreo: 1 Hz</span>
+            <span class="badge bg-secondary border border border-opacity-25">Muestreo: 1 Hz</span>
           </div>
 
           <!-- SVG ANIMADO CON GRÁFICA EN VIVO -->
-          <div class="position-relative p-2 rounded" style="background:#11091e; border:1px solid rgba(185,167,255,0.15); height: 260px; overflow:hidden;">
+          <div class="position-relative p-2 rounded" style="background:#ffffff; border:1px solid rgba(107,70,229,0.098); height: 260px; overflow:hidden;">
             <svg viewBox="0 0 700 240" style="width:100%; height:100%;">
               <defs>
                 <linearGradient id="dashGrad" x1="0" y1="0" x2="0" y2="1">
@@ -318,7 +318,7 @@
               <circle cx="420" cy="130" r="5" fill="#ffffff" stroke="#b9a7ff" stroke-width="3" />
               <circle cx="560" cy="70" r="5" fill="#ffffff" stroke="#b9a7ff" stroke-width="3" />
             </svg>
-            <div class="d-flex justify-content-between text-white-50 px-3 mt-1" style="font-size:10px; font-weight:700;">
+            <div class="d-flex justify-content-between text-body-secondary px-3 mt-1" style="font-size:10px; font-weight:700;">
               <span>08:00 AM</span>
               <span>10:00 AM</span>
               <span>12:00 PM</span>
@@ -333,32 +333,32 @@
       <!-- Resumen de Costos y Eficiencia -->
       <div class="col-lg-4">
         <div class="dash-card h-100">
-          <h4 class="text-white mb-1" style="font-size: 20px; font-weight: 800; text-transform: uppercase;">
+          <h4 class="text-body mb-1" style="font-size: 20px; font-weight: 800; text-transform: uppercase;">
             Estimación Tarifaria CFE
           </h4>
-          <p class="text-white-50 mb-3" style="font-size: 13px;">Cálculo automático de acuerdo con tu tarifa registrada.</p>
+          <p class="text-body-secondary mb-3" style="font-size: 13px;">Cálculo automático de acuerdo con tu tarifa registrada.</p>
 
-          <div class="p-3 rounded mb-3" style="background:#150d27; border:1px solid rgba(185,167,255,0.18);">
-            <div class="d-flex justify-content-between text-white mb-1" style="font-size:13px;">
+          <div class="p-3 rounded mb-3" style="background:#ffffff; border:1px solid rgba(107,70,229,0.117);">
+            <div class="d-flex justify-content-between text-body mb-1" style="font-size:13px;">
               <span>Consumo Acumulado Hoy:</span>
-              <strong class="text-white">14.28 kWh</strong>
+              <strong class="text-body">14.28 kWh</strong>
             </div>
-            <div class="d-flex justify-content-between text-white mb-2" style="font-size:13px;">
+            <div class="d-flex justify-content-between text-body mb-2" style="font-size:13px;">
               <span>Costo Estimado Hoy:</span>
               <strong class="text-warning">$31.42 MXN</strong>
             </div>
-            <div class="progress" style="height: 6px; background: rgba(255,255,255,0.1);">
+            <div class="progress" style="height: 6px; background:rgba(107,70,229,0.05);">
               <div class="progress-bar bg-warning" role="progressbar" style="width: 38%;" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
-            <small class="text-white-50 d-block mt-2" style="font-size:11px;">38% del límite de consumo recomendado mensual alcanzado.</small>
+            <small class="text-body-secondary d-block mt-2" style="font-size:11px;">38% del límite de consumo recomendado mensual alcanzado.</small>
           </div>
 
-          <div class="alert alert-dark border-0 p-3 mb-0" style="background:rgba(82, 164, 71, 0.1); border-left: 3px solid #52a447 !important;">
+          <div class="alert alert-dark border-0 p-3 mb-0" style="background:rgba(82, 164, 71, 0.1); border-left:3px solid #52a447 !important;">
             <div class="d-flex gap-2">
               <i class="bi bi-shield-check text-success fs-5"></i>
               <div>
-                <strong class="text-white d-block" style="font-size:13px;">Diagnóstico de Red: Normal</strong>
-                <span class="text-white-50" style="font-size:12px;">No se detectaron transitorios, armónicos peligrosos ni caídas de tensión en los últimos 7 días.</span>
+                <strong class="text-body d-block" style="font-size:13px;">Diagnóstico de Red: Normal</strong>
+                <span class="text-body-secondary" style="font-size:12px;">No se detectaron transitorios, armónicos peligrosos ni caídas de tensión en los últimos 7 días.</span>
               </div>
             </div>
           </div>
@@ -370,12 +370,12 @@
     <div class="dash-card">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <div>
-          <h4 class="text-white mb-0" style="font-size: 22px; font-weight: 800; text-transform: uppercase;">
+          <h4 class="text-body mb-0" style="font-size: 22px; font-weight: 800; text-transform: uppercase;">
             Supervisión de Circuitos Instalados
           </h4>
-          <small class="text-white-50">Visualización individual por cada sensor asignado a tu suscripción.</small>
+          <small class="text-body-secondary">Visualización individual por cada sensor asignado a tu suscripción.</small>
         </div>
-        <span class="badge bg-dark border border-secondary text-white" id="badge-circuit-slots">
+        <span class="badge bg-body-tertiary border border-secondary text-body" id="badge-circuit-slots">
           5 / 5 Circuitos Asignados
         </span>
       </div>
@@ -384,90 +384,90 @@
         <!-- CIRCUITO 1 -->
         <div class="circuit-row">
           <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle p-2" style="background: rgba(185, 167, 255, 0.15); color: var(--gold);">
+            <div class="rounded-circle p-2" style="background:rgba(107,70,229,0.105); color: var(--gold);">
               <i class="bi bi-lightning-fill fs-5"></i>
             </div>
             <div>
-              <strong class="text-white d-block" style="font-size: 15px;">Circuito #1 — Subestación & Acometida Principal</strong>
-              <small class="text-white-50">Sensor no invasivo SCT-013 · Medición Primaria</small>
+              <strong class="text-body d-block" style="font-size: 15px;">Circuito #1 — Subestación & Acometida Principal</strong>
+              <small class="text-body-secondary">Sensor no invasivo SCT-013 · Medición Primaria</small>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-4 text-white" style="font-size: 13px;">
-            <div><span class="text-white-50 d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c1-v">127.4 V</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c1-a">3.20 A</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
+          <div class="d-flex align-items-center gap-4 text-body" style="font-size: 13px;">
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c1-v">127.4 V</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c1-a">3.20 A</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
           </div>
         </div>
 
         <!-- CIRCUITO 2 -->
         <div class="circuit-row">
           <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle p-2" style="background: rgba(185, 167, 255, 0.15); color: var(--gold);">
+            <div class="rounded-circle p-2" style="background:rgba(107,70,229,0.105); color: var(--gold);">
               <i class="bi bi-gear-wide-connected fs-5"></i>
             </div>
             <div>
-              <strong class="text-white d-block" style="font-size: 15px;">Circuito #2 — Taller de Maquinaria & Motores</strong>
-              <small class="text-white-50">Cargas inductivas pesadas · Supervisión de pico</small>
+              <strong class="text-body d-block" style="font-size: 15px;">Circuito #2 — Taller de Maquinaria & Motores</strong>
+              <small class="text-body-secondary">Cargas inductivas pesadas · Supervisión de pico</small>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-4 text-white" style="font-size: 13px;">
-            <div><span class="text-white-50 d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c2-v">126.8 V</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c2-a">2.65 A</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
+          <div class="d-flex align-items-center gap-4 text-body" style="font-size: 13px;">
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c2-v">126.8 V</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c2-a">2.65 A</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
           </div>
         </div>
 
         <!-- CIRCUITO 3 -->
         <div class="circuit-row">
           <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle p-2" style="background: rgba(185, 167, 255, 0.15); color: var(--gold);">
+            <div class="rounded-circle p-2" style="background:rgba(107,70,229,0.105); color: var(--gold);">
               <i class="bi bi-building fs-5"></i>
             </div>
             <div>
-              <strong class="text-white d-block" style="font-size: 15px;">Circuito #3 — Oficinas Administrativas & Climatización</strong>
-              <small class="text-white-50">Sistemas HVAC, cómputo y tomas de fuerza</small>
+              <strong class="text-body d-block" style="font-size: 15px;">Circuito #3 — Oficinas Administrativas & Climatización</strong>
+              <small class="text-body-secondary">Sistemas HVAC, cómputo y tomas de fuerza</small>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-4 text-white" style="font-size: 13px;">
-            <div><span class="text-white-50 d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c3-v">127.1 V</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c3-a">1.50 A</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
+          <div class="d-flex align-items-center gap-4 text-body" style="font-size: 13px;">
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c3-v">127.1 V</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c3-a">1.50 A</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
           </div>
         </div>
 
         <!-- CIRCUITO 4 -->
         <div class="circuit-row">
           <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle p-2" style="background: rgba(185, 167, 255, 0.15); color: var(--gold);">
+            <div class="rounded-circle p-2" style="background:rgba(107,70,229,0.105); color: var(--gold);">
               <i class="bi bi-hdd-network fs-5"></i>
             </div>
             <div>
-              <strong class="text-white d-block" style="font-size: 15px;">Circuito #4 — Servidores, SITE Telecom & Cámaras</strong>
-              <small class="text-white-50">Circuito crítico protegido con respaldo UPS</small>
+              <strong class="text-body d-block" style="font-size: 15px;">Circuito #4 — Servidores, SITE Telecom & Cámaras</strong>
+              <small class="text-body-secondary">Circuito crítico protegido con respaldo UPS</small>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-4 text-white" style="font-size: 13px;">
-            <div><span class="text-white-50 d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c4-v">128.0 V</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c4-a">0.85 A</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
+          <div class="d-flex align-items-center gap-4 text-body" style="font-size: 13px;">
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c4-v">128.0 V</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c4-a">0.85 A</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
           </div>
         </div>
 
         <!-- CIRCUITO 5 -->
         <div class="circuit-row">
           <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle p-2" style="background: rgba(185, 167, 255, 0.15); color: var(--gold);">
+            <div class="rounded-circle p-2" style="background:rgba(107,70,229,0.105); color: var(--gold);">
               <i class="bi bi-lightbulb fs-5"></i>
             </div>
             <div>
-              <strong class="text-white d-block" style="font-size: 15px;">Circuito #5 — Iluminación Perimetral & Seguridad</strong>
-              <small class="text-white-50">Luminarias LED con sensor crepuscular</small>
+              <strong class="text-body d-block" style="font-size: 15px;">Circuito #5 — Iluminación Perimetral & Seguridad</strong>
+              <small class="text-body-secondary">Luminarias LED con sensor crepuscular</small>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-4 text-white" style="font-size: 13px;">
-            <div><span class="text-white-50 d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c5-v">127.2 V</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c5-a">0.25 A</strong></div>
-            <div><span class="text-white-50 d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
+          <div class="d-flex align-items-center gap-4 text-body" style="font-size: 13px;">
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">VOLTAJE</span> <strong id="c5-v">127.2 V</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">CORRIENTE</span> <strong id="c5-a">0.25 A</strong></div>
+            <div><span class="text-body-secondary d-block" style="font-size:10px;">ESTADO</span> <span class="badge bg-success bg-opacity-25 text-success">OPERANDO</span></div>
           </div>
         </div>
       </div>
