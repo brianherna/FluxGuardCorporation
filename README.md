@@ -1,6 +1,6 @@
 # FluxGuard
 
-Entra a la pagina con el siguiente link: https://fluxguardcorporation.onrender.com
+Entra a la pagina con el siguiente link: https://fluxguardcorporation.com
 
 Plataforma web de monitoreo eléctrico IoT. Backend en Spring Boot 3.5 (Java 17) con MongoDB Atlas; el frontend estático se sirve desde `src/main/resources/static`.
 
@@ -12,7 +12,7 @@ Plataforma web de monitoreo eléctrico IoT. Backend en Spring Boot 3.5 (Java 17)
 | Variable | Uso |
 | --- | --- |
 | `MONGODB_URI`, `MONGODB_DATABASE` | Conexión a MongoDB Atlas |
-| `APP_BASE_URL` | URL pública; se usa en el enlace del correo de verificación |
+| `APP_BASE_URL` | URL pública: enlace del correo de verificación y regreso de PayPal y Stripe. Las páginas de cualquier otro dominio redirigen aquí |
 | `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` | Envío del correo de verificación. Sin clave, el enlace se imprime en la consola |
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Alternativa a Brevo: si `RESEND_API_KEY` tiene valor, los correos se envían con Resend. `RESEND_FROM_EMAIL` vacío usa `BREVO_SENDER_EMAIL` |
 | `CORS_ALLOWED_ORIGINS` | Dominios extra que pueden llamar a la API (separados por coma) |
@@ -25,6 +25,8 @@ Plataforma web de monitoreo eléctrico IoT. Backend en Spring Boot 3.5 (Java 17)
 | `PAYPAL_CURRENCY` | Moneda de cobro, por defecto `MXN` |
 | `STRIPE_SECRET_KEY` | Llave secreta de Stripe (`sk_test_...` = modo de prueba). Vacía = no aparece el pago con tarjeta |
 | `STRIPE_WEBHOOK_SECRET` | Secreto del webhook de Stripe (`whsec_...`), para confirmar pagos aunque el cliente no regrese a la página |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Cuenta de servicio de Firebase en una sola línea, para el push a la app móvil. Vacía = sin push; los avisos se ven al abrir la app o la web |
+| `ANTHROPIC_API_KEY` | Llave de la API de Anthropic para el asistente de la app móvil (`POST /api/asistente`, modelo `claude-opus-5-5`). Cada respuesta tiene costo; hay un límite de 30 preguntas por hora por cuenta. Vacía = el asistente no está disponible |
 
 En Render, define las mismas variables en el panel del servicio.
 
@@ -62,6 +64,16 @@ docker build -t fluxguard . && docker run --env-file .env -p 8080:8080 fluxguard
 | POST | `/api/pedidos/{folio}/cancelar` | Marca el pedido como cancelado (el carrito se conserva) |
 | POST | `/api/prospectos` | Guarda el formulario de contacto con un folio (`SOL-12345`), envía confirmación al cliente y aviso al equipo. Límite: 1 por correo cada 10 min y 5 por IP por hora |
 | GET | `/api/prospectos` | Lista prospectos (requiere `X-Admin-Key`) |
+| GET | `/api/notificaciones` | Avisos de la cuenta (p. ej. "Alguien compró en tu cuenta") y cuántos faltan por leer |
+| POST | `/api/notificaciones/leidas` | Marca todos los avisos como leídos |
+| POST | `/api/notificaciones/dispositivos` | Registra el celular que recibe push (`token`, `plataforma`: `android` o `ios`) |
+| POST | `/api/asistente` | Asistente de la app (con sesión). Cuerpo: `mensajes` con `rol` (`usuario`/`asistente`) y `texto`; responde `respuesta` |
+| PUT | `/api/cuenta/datos` | Cambia nombre y apellido (con sesión) |
+| POST | `/api/cuenta/contrasena` | Cambia la contraseña: pide `contrasenaActual` y cierra las demás sesiones |
+| POST | `/api/cuenta/correo` | Pide cambiar el correo: envía un enlace al nuevo y el cambio se aplica al abrirlo |
+| POST | `/api/auth/olvide` | "Olvidé mi contraseña": envía un enlace a `restablecer.html` que vence en 1 hora (misma respuesta exista o no la cuenta) |
+| POST | `/api/auth/restablecer` | Guarda la contraseña nueva con el `token` del enlace y cierra todas las sesiones |
+| POST | `/api/notificaciones/dispositivos/quitar` | Deja de enviar push a ese celular (la app lo llama al cerrar sesión) |
 | GET | `/api/health` | Estado del servicio |
 
 ## Pagos con PayPal Sandbox (modo de prueba)
