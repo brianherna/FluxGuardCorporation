@@ -15,7 +15,8 @@ public class SuscripcionService {
 
     private static final Map<String, Plan> PLANES = Map.of(
             "free", new Plan("Plan Free", "0", 1),
-            "standard", new Plan("Plan Standard", "499", 5),
+            // El tipo sigue siendo "standard" (enlaces y suscripciones guardadas); al cliente se le muestra Premium
+            "standard", new Plan("Plan Premium", "499", 5),
             "ultimate", new Plan("Plan Ultimate", "1,499", 12),
             "prototipo", new Plan("Prototipo Piloto", "1,300", 5)
     );

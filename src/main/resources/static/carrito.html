@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -457,9 +457,9 @@
         <div class="checkout-success">
           <i class="bi bi-shop"></i>
           <h2>Tu pedido está apartado</h2>
-          <p class="text-white-50 mb-2">Folio <strong class="text-white">${escapeHtml(pedido.folio)}</strong> · Total ${dinero(pedido.total)} · Pago en tienda</p>
-          <p class="text-white-50 mb-4">Paga en efectivo antes del <strong class="text-white">${escapeHtml(fechaLarga(pedido.vencePago))}</strong> con tu referencia
-            <strong class="text-white">${escapeHtml(referenciaLegible(pedido.referenciaPago))}</strong>.</p>
+          <p class="text-body-secondary mb-2">Folio <strong class="text-body">${escapeHtml(pedido.folio)}</strong> · Total ${dinero(pedido.total)} · Pago en tienda</p>
+          <p class="text-body-secondary mb-4">Paga en efectivo antes del <strong class="text-body">${escapeHtml(fechaLarga(pedido.vencePago))}</strong> con tu referencia
+            <strong class="text-body">${escapeHtml(referenciaLegible(pedido.referenciaPago))}</strong>.</p>
           <button type="button" class="plan-button cart-checkout" id="verFicha">VER MI FICHA <i class="bi bi-upc-scan ms-2"></i></button>
           <a href="tienda.html" class="plan-button">SEGUIR COMPRANDO <i class="bi bi-arrow-up-right ms-2"></i></a>
         </div>`;
@@ -473,8 +473,8 @@
         <div class="checkout-success">
           <i class="bi bi-check2-circle"></i>
           <h2>¡Pago confirmado!</h2>
-          <p class="text-white-50 mb-2">Folio <strong class="text-white">${escapeHtml(pedido.folio)}</strong> · Total ${dinero(pedido.total)} · ${escapeHtml(metodo)}</p>
-          ${pedido.correoCliente ? `<p class="text-white-50 mb-4">Te enviamos tu ticket a <strong class="text-white">${escapeHtml(pedido.correoCliente)}</strong> y ahí te contactaremos para el envío de tu pedido. Guarda tu folio.</p>` : `<div class="mb-4"></div>`}
+          <p class="text-body-secondary mb-2">Folio <strong class="text-body">${escapeHtml(pedido.folio)}</strong> · Total ${dinero(pedido.total)} · ${escapeHtml(metodo)}</p>
+          ${pedido.correoCliente ? `<p class="text-body-secondary mb-4">Te enviamos tu ticket a <strong class="text-body">${escapeHtml(pedido.correoCliente)}</strong> y ahí te contactaremos para el envío de tu pedido. Guarda tu folio.</p>` : `<div class="mb-4"></div>`}
           <div class="cart-lines text-start mb-4">${pedido.lineas.map(l => `
             <div class="cart-line" style="grid-template-columns:1fr auto">
               <div class="cart-line-info"><strong>${escapeHtml(l.nombre)}</strong><span>${l.cantidad} × ${dinero(l.precioUnitario)}</span></div>

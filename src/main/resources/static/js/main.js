@@ -340,7 +340,7 @@ function initMap() {
   const destination = [20.204881, -99.220931];
   const map = L.map(container, { center: destination, zoom: 14, scrollWheelZoom: true });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
-  const fluxIcon = L.divIcon({ className: "custom-div-icon", html: `<div style="background:#b9a7ff;color:#100b19;padding:5px 10px;border-radius:999px;font-weight:900;font-size:10px;box-shadow:0 0 18px rgba(185,167,255,.7);white-space:nowrap">FLUXGUARD</div>`, iconSize: [110, 30], iconAnchor: [55, 15] });
+  const fluxIcon = L.divIcon({ className: "custom-div-icon", html: `<div style="background:#6b46e5;color:#ffffff;padding:5px 10px;border-radius:999px;font-weight:900;font-size:10px;box-shadow:0 0 18px rgba(107,70,229,0.455);white-space:nowrap">FLUXGUARD</div>`, iconSize: [110, 30], iconAnchor: [55, 15] });
   L.marker(destination, { icon: fluxIcon }).addTo(map).bindPopup("<b>FluxGuard</b><br>Mixquiahuala de Juárez, Hidalgo.");
 
   let userMarker = null;
@@ -367,7 +367,7 @@ function initMap() {
 
     const userIcon = L.divIcon({
       className: "custom-div-icon",
-      html: `<div style="background:#58e0a0;color:#07110d;padding:4px 8px;border-radius:999px;font-weight:900;font-size:9px;box-shadow:0 0 14px rgba(88,224,160,.6)">TÚ</div>`,
+      html: `<div style="background:#58e0a0;color:#ffffff;padding:4px 8px;border-radius:999px;font-weight:900;font-size:9px;box-shadow:0 0 14px rgba(88,224,160,.6)">TÚ</div>`,
       iconSize: [35, 24],
       iconAnchor: [17, 12]
     });
@@ -603,10 +603,10 @@ function initAuthForms() {
     }
 
     if (solicitar === "prototipo" || plan === "prototipo") {
-      showAlert(alertBox, "info", "<strong>Solicitud de Prototipo:</strong> Inicia sesión para continuar al pago y activación de tu kit piloto. ¿No tienes cuenta? <a href='crear-cuenta.html?solicitar=plan&plan=prototipo&redirect=" + encodeURIComponent(redirect || "pago.html?plan=prototipo") + "' class='text-white text-decoration-underline fw-bold'>Crea tu cuenta aquí</a>.");
+      showAlert(alertBox, "info", "<strong>Solicitud de Prototipo:</strong> Inicia sesión para continuar al pago y activación de tu kit piloto. ¿No tienes cuenta? <a href='crear-cuenta.html?solicitar=plan&plan=prototipo&redirect=" + encodeURIComponent(redirect || "pago.html?plan=prototipo") + "' class='text-body text-decoration-underline fw-bold'>Crea tu cuenta aquí</a>.");
     } else if (solicitar === "plan" || plan) {
-      const planNombre = plan ? plan.toUpperCase() : "SELECCIONADO";
-      showAlert(alertBox, "info", `<strong>Plan ${planNombre}:</strong> Inicia sesión para continuar al pago y activación de tu suscripción. ¿No tienes cuenta? <a href='crear-cuenta.html?solicitar=plan&plan=${plan || "standard"}&redirect=${encodeURIComponent(redirect || `pago.html?plan=${plan || "standard"}`)}' class='text-white text-decoration-underline fw-bold'>Crea tu cuenta aquí</a>.`);
+      const planNombre = plan ? nombreVisibleDelPlan(plan) : "SELECCIONADO";
+      showAlert(alertBox, "info", `<strong>Plan ${planNombre}:</strong> Inicia sesión para continuar al pago y activación de tu suscripción. ¿No tienes cuenta? <a href='crear-cuenta.html?solicitar=plan&plan=${plan || "standard"}&redirect=${encodeURIComponent(redirect || `pago.html?plan=${plan || "standard"}`)}' class='text-body text-decoration-underline fw-bold'>Crea tu cuenta aquí</a>.`);
     }
 
     const createLink = document.querySelector(".login-register a[href*='crear-cuenta']");
@@ -695,7 +695,7 @@ function initAuthForms() {
     if (solicitar === "prototipo" || plan === "prototipo") {
       showAlert(alertBox, "info", "<strong>Solicitud de Prototipo:</strong> Crea tu cuenta gratuita para continuar con el kit piloto de FluxGuard.");
     } else if (solicitar === "plan" || plan) {
-      const planNombre = plan ? plan.toUpperCase() : "";
+      const planNombre = plan ? nombreVisibleDelPlan(plan) : "";
       showAlert(alertBox, "info", `<strong>Registro de Usuario ${planNombre}:</strong> Crea tu cuenta para continuar a la activación de tu suscripción.`);
     }
 
@@ -776,7 +776,7 @@ function initAuthForms() {
 function mostrarVerificacionPendiente(alertBox, type, message, correo) {
   showAlert(alertBox, type, `${escapeHtml(message)}
     <div class="mt-2">¿No te llegó? Revisa tu carpeta de spam o
-      <button type="button" class="btn btn-link p-0 align-baseline text-white fw-bold" style="font-size:inherit;" data-reenviar-verificacion>reenviar correo</button>.
+      <button type="button" class="btn btn-link p-0 align-baseline text-body fw-bold" style="font-size:inherit;" data-reenviar-verificacion>reenviar correo</button>.
     </div>`);
 
   alertBox?.querySelector("[data-reenviar-verificacion]")?.addEventListener("click", async event => {
@@ -854,6 +854,11 @@ function initPlanes() {
       }
     });
   });
+}
+
+// En las URL el plan sigue llamándose "standard"; al cliente se le muestra Premium
+function nombreVisibleDelPlan(plan) {
+  return plan === "standard" ? "PREMIUM" : plan.toUpperCase();
 }
 
 function showAlert(container, type, message) {
